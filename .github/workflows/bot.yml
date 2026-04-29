@@ -1,0 +1,31 @@
+name: Bot de Alertas de Empleo (Data Engineer)
+
+on:
+  schedule:
+    # Se ejecuta todos los días a las 13:00 UTC (Que son las 8:00 AM hora de Perú)
+    - cron: '0 13 * * *'
+  workflow_dispatch: # ¡Esto nos permite agregar un botón para ejecutarlo manualmente cuando queramos!
+
+jobs:
+  ejecutar-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Descargar el código
+      uses: actions/checkout@v3
+
+    - name: Configurar Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+
+    - name: Instalar librerías
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests
+
+    - name: Ejecutar el bot
+      env:
+        TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        CHAT_ID: ${{ secrets.CHAT_ID }}
+      run: python bot_telegram.py
